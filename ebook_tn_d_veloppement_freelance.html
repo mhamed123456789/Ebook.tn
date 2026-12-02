@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ebook.tn — Développement &amp; Freelance par Mohamed</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              200: '#FED7AA',
+              400: '#FB923C',
+              500: '#FF6B00',
+              600: '#E05A00',
+            },
+            ink: '#111111',
+          },
+          boxShadow: {
+            'orange-glow': '0 14px 34px -8px rgba(255, 107, 0, 0.38)',
+            'soft': '0 12px 32px -12px rgba(17, 17, 17, 0.07)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Dot Matrix Background */
+    .bg-dots {
+      background-image: radial-gradient(rgba(255, 107, 0, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* 3D E-Book Cover Physics & Gloss */
+    .book-scene {
+      perspective: 1400px;
+    }
+
+    .book-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    @keyframes floatIdle {
+      0%, 100% {
+        transform: translateY(0px) rotateY(-11deg) rotateX(4deg);
+      }
+      50% {
+        transform: translateY(-12px) rotateY(-6deg) rotateX(6deg);
+      }
+    }
+
+    .book-idle {
+      animation: floatIdle 5.2s ease-in-out infinite;
+    }
+
+    .book-spine {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(255, 255, 255, 0.3) 14%, rgba(0, 0, 0, 0.06) 28%, transparent 50%);
+    }
+
+    .book-pages {
+      background: repeating-linear-gradient(90deg, #ffffff 0px, #ffffff 2px, #e5e7eb 2px, #e5e7eb 4px);
+      transform: translateZ(-16px) translateX(13px);
+    }
+
+    .book-gloss {
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 48%);
+      pointer-events: none;
+    }
+
+    /* Shimmer Animation on Primary Orange CTA */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-22deg);
+      animation: shimmer 3.6s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      45%, 100% { left: 165%; }
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+
+    /* Subtle WhatsApp Floating Pulse */
+    @keyframes waPulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      75% { transform: scale(1.38); opacity: 0; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    .wa-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #25D366;
+      z-index: -1;
+      animation: waPulse 2.4s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- 1. MINIMAL STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-orange-100/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-18 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="inline-flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-xl bg-brand-500 text-white flex items-center justify-center text-sm shadow-sm group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-book-open"></i>
+        </span>
+        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-ink">
+          Ebook<span class="text-brand-500">.tn</span>
+        </span>
+      </a>
+
+      <!-- Single Clean WhatsApp CTA -->
+      <button onclick="orderOnWhatsApp()" class="btn-shimmer inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-display font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-orange-glow transition-all active:scale-95 cursor-pointer">
+        <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+        <span>Commander</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION (FOCUSED 100% ON THE BOOK) -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-brand-50/70 via-white to-white pt-10 pb-16 sm:pt-16 sm:pb-24 bg-dots">
+    <!-- Soft Ambient Orange Glow -->
+    <div class="pointer-events-none absolute -top-28 right-0 w-96 h-96 rounded-full bg-brand-500/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left: Crisp Persuasive Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6 reveal active">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-200 text-xs font-bold text-brand-600 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            <span>E-book • Édition 2026</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight text-ink">
+            Développement <span class="text-brand-500">&amp; Freelance</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-neutral-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Maîtrisez le développement Web &amp; Mobile moderne, codez plus vite grâce à l’IA et décrochez vos premiers clients freelances — le guide complet par <strong class="text-ink font-semibold">Mohamed</strong>.
+          </p>
+
+          <!-- Price Tag -->
+          <div class="flex items-baseline justify-center lg:justify-start gap-3 pt-1">
+            <span class="font-display font-extrabold text-4xl sm:text-5xl text-ink">29 DT</span>
+            <span class="text-lg sm:text-xl font-semibold text-neutral-400 line-through">59 DT</span>
+            <span class="text-xs font-bold uppercase tracking-wider bg-brand-100 text-brand-600 px-2.5 py-1 rounded-md">
+              -50% Lancement
+            </span>
+          </div>
+
+          <!-- Primary WhatsApp Buy CTA -->
+          <div class="pt-1 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <button onclick="orderOnWhatsApp()" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-500 hover:bg-brand-600 text-white font-display font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-orange-glow hover:-translate-y-0.5 transition-all cursor-pointer">
+              <i class="fa-brands fa-whatsapp text-2xl"></i>
+              <span>Acheter via WhatsApp</span>
+            </button>
+
+            <a href="#chapitres" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-50 text-ink border border-neutral-200 hover:border-brand-200 font-semibold text-sm sm:text-base px-6 py-4 rounded-2xl transition-colors">
+              <span>Voir les 12 chapitres</span>
+              <i class="fa-solid fa-arrow-down text-xs text-brand-500"></i>
+            </a>
+          </div>
+
+          <!-- Tiny Trust Line -->
+          <p class="text-xs sm:text-sm text-neutral-500 flex items-center justify-center lg:justify-start gap-2 pt-1">
+            <i class="fa-solid fa-bolt text-brand-500"></i>
+            <span>Livraison instantanée PDF • Paiement D17 / Flouci</span>
+          </p>
+        </div>
+
+        <!-- Right: Interactive 3D Realistic E-Book Cover Mockup -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center book-scene py-4 reveal delay-100 active">
+          <div id="bookContainer" class="relative w-[275px] sm:w-[315px] h-[400px] sm:h-[455px] cursor-pointer select-none">
+            <!-- Ground Shadow -->
+            <div class="absolute -bottom-7 left-1/2 -translate-x-1/2 w-4/5 h-7 bg-brand-600/20 blur-xl rounded-full"></div>
+
+            <!-- 3D Book Object -->
+            <div id="book3D" class="book-3d book-idle relative w-full h-full rounded-r-2xl rounded-l-md shadow-2xl">
+              <!-- Pages Edge Thickness -->
+              <div class="book-pages absolute inset-y-2 right-0 w-full rounded-r-2xl border border-neutral-300 pointer-events-none"></div>
+
+              <!-- Front Cover -->
+              <div class="relative w-full h-full rounded-r-2xl rounded-l-md bg-white border border-brand-200/80 overflow-hidden flex flex-col justify-between p-6 sm:p-7">
+                <!-- Spine Lighting -->
+                <div class="book-spine absolute inset-y-0 left-0 w-7 z-20 pointer-events-none"></div>
+                <!-- Glossy Light Reflection -->
+                <div id="bookGloss" class="book-gloss absolute inset-0 z-20"></div>
+
+                <!-- Decorative Orange Circle -->
+                <div class="absolute -top-14 -right-14 w-44 h-44 rounded-full bg-gradient-to-br from-brand-500 to-brand-600"></div>
+                <span class="absolute top-5 right-5 text-white font-display font-extrabold text-xs tracking-wider bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-lg">
+                  EBOOK.TN
+                </span>
+
+                <!-- Top Tag -->
+                <div class="relative z-10 pl-2">
+                  <span class="inline-block px-2.5 py-1 rounded-md bg-brand-50 text-brand-600 font-bold text-[10px] uppercase tracking-widest border border-brand-200">
+                    Guide Pratique
+                  </span>
+                </div>
+
+                <!-- Main Cover Title -->
+                <div class="relative z-10 pl-2 my-auto space-y-3">
+                  <div class="w-10 h-1.5 bg-brand-500 rounded-full"></div>
+                  <h2 class="font-display font-extrabold text-[1.85rem] sm:text-[2.1rem] leading-[1.1] text-ink tracking-tight">
+                    Développement<br />
+                    <span class="text-brand-500">&amp; Freelance</span>
+                  </h2>
+                  <p class="text-xs text-neutral-600 leading-relaxed">
+                    Web, Mobile, IA &amp; Stratégie Client : tout pour réussir en indépendant.
+                  </p>
+                </div>
+
+                <!-- Bottom Author & Edition Bar -->
+                <div class="relative z-10 pl-2 pt-3 border-t border-neutral-100 flex items-center justify-between">
+                  <div>
+                    <span class="block text-[10px] uppercase tracking-wider text-neutral-400 font-semibold">Auteur</span>
+                    <span class="font-display font-bold text-sm text-ink">Mohamed <span class="text-brand-500 font-normal text-xs">• محمد</span></span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-600 font-bold text-[11px]">
+                    12 Chapitres
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. COMPACT PROGRAM / 12 CHAPTERS -->
+  <section id="chapitres" class="py-16 sm:py-24 bg-[#FAFAFA] border-y border-neutral-100">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-xl mx-auto mb-12 space-y-2.5 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-500">
+          Sommaire Complet
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink">
+          Contenu du livre — <span class="text-brand-500">12 Chapitres</span>
+        </h2>
+        <p class="text-sm text-neutral-500">
+          Cliquez sur un chapitre pour découvrir son résumé.
+        </p>
+      </div>
+
+      <!-- Clean 2-Column Interactive Chapter Grid -->
+      <div id="chaptersList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 reveal delay-100">
+        <!-- Populated cleanly by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MINIMALIST BOTTOM CTA BANNER -->
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+      <div class="rounded-3xl bg-gradient-to-br from-brand-500 to-brand-600 p-8 sm:p-12 text-white shadow-orange-glow relative overflow-hidden">
+        <!-- Subtle Decorative Ring -->
+        <div class="pointer-events-none absolute -right-16 -bottom-16 w-64 h-64 rounded-full border-[24px] border-white/10"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div class="text-center lg:text-left space-y-2.5 max-w-lg">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
+              Accès Immédiat • 29 DT
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+              Prêt à lancer votre carrière de développeur freelance ?
+            </h2>
+            <p class="text-sm text-orange-100">
+              Commandez votre copie maintenant et recevez l’e-book PDF directement sur WhatsApp.
+            </p>
+          </div>
+
+          <!-- Quick Optional Name + Direct WhatsApp Action -->
+          <form onsubmit="handleBannerOrder(event)" class="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[270px]">
+            <input
+              type="text"
+              id="buyerNameInput"
+              placeholder="Votre prénom (optionnel)"
+              class="w-full px-4 py-3.5 rounded-xl bg-white text-ink placeholder-neutral-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ink"
+            />
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2.5 bg-ink hover:bg-neutral-800 text-white font-display font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg transition-all active:scale-95 cursor-pointer"
+            >
+              <i class="fa-brands fa-whatsapp text-xl text-[#25D366]"></i>
+              <span>Commander sur WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ULTRA-SIMPLE FOOTER -->
+  <footer class="py-8 bg-white border-t border-neutral-100 text-center">
+    <p class="text-xs sm:text-sm text-neutral-500">
+      &copy; 2026 <strong class="text-ink font-semibold">Ebook.tn</strong> — Tous droits réservés.
+    </p>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <button
+    onclick="orderOnWhatsApp()"
+    aria-label="Commander sur WhatsApp"
+    class="wa-pulse fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-110 active:scale-95 cursor-pointer"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </button>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION WHATSAPP (Remplacez par votre vrai numéro tunisien 216...)
+    // =========================================================================
+    const WHATSAPP_NUMBER = "21690576380";
+
+    // =========================================================================
+    // LES 12 CHAPITRES EXACTS DU LIVRE
+    // =========================================================================
+    const CHAPTERS = [
+      { num: "01", title: "Couverture & Vision", summary: "La feuille de route mentale pour allier compétences techniques et liberté en freelance." },
+      { num: "02", title: "Sommaire & Feuille de route", summary: "Le plan d’apprentissage structuré étape par étape pour avancer sans se disperser." },
+      { num: "03", title: "Introduction au métier", summary: "Comprendre les réalités du freelancing tech et les attentes concrètes des clients." },
+      { num: "04", title: "Les bases du Web (HTML, CSS, JS)", summary: "Maîtriser les fondations indispensables pour créer des sites rapides et responsives." },
+      { num: "05", title: "Le frontend moderne", summary: "Concevoir des interfaces élégantes et réactives avec les outils modernes du marché." },
+      { num: "06", title: "Backend et données", summary: "Gérer les serveurs, les APIs, l’authentification et les bases de données sécurisées." },
+      { num: "07", title: "Mobile et déploiement", summary: "Adapter vos projets au mobile et les mettre en ligne proprement en production." },
+      { num: "08", title: "Coder avec l’IA", summary: "Utiliser l’intelligence artificielle comme co-pilote pour développer 3x plus vite." },
+      { num: "09", title: "Trois projets de portfolio", summary: "Trois projets réels détaillés pour prouver votre savoir-faire aux clients." },
+      { num: "10", title: "Offre et tarifs", summary: "Packager vos services et fixer des prix rentables sans jamais vous brader." },
+      { num: "11", title: "Portfolio et profils", summary: "Optimiser votre portfolio et vos profils freelances pour inspirer confiance." },
+      { num: "12", title: "Réseaux sociaux et groupes", summary: "Trouver vos premiers clients grâce aux communautés ciblées et au contact direct." }
+    ];
+
+    // Direct Click-to-WhatsApp Redirect
+    function orderOnWhatsApp(buyerName = "") {
+      const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
+      let text = "Bonjour Mohamed, je veux commander l’e-book Développement & Freelance sur Ebook.tn";
+      if (buyerName.trim()) {
+        text += ` (Je m'appelle ${buyerName.trim()})`;
+      }
+      const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function handleBannerOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("buyerNameInput").value;
+      orderOnWhatsApp(name);
+    }
+
+    // Render Compact Interactive 12-Chapter Accordion Grid
+    function renderChapters() {
+      const container = document.getElementById("chaptersList");
+      container.innerHTML = CHAPTERS.map((ch, idx) => `
+        <div
+          onclick="toggleChapter(${idx})"
+          class="group bg-white rounded-2xl p-4 sm:p-5 border border-neutral-200/80 hover:border-brand-400 shadow-soft transition-all cursor-pointer select-none"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand-500 group-hover:bg-brand-500 group-hover:text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0 transition-colors">
+                ${ch.num}
+              </span>
+              <h3 class="font-display font-bold text-sm sm:text-base text-ink group-hover:text-brand-600 transition-colors">
+                ${ch.title}
+              </h3>
+            </div>
+            <i id="ch-icon-${idx}" class="fa-solid fa-chevron-down text-xs text-neutral-400 group-hover:text-brand-500 transition-transform duration-200"></i>
+          </div>
+          <p id="ch-desc-${idx}" class="hidden mt-3 pt-2.5 border-t border-neutral-100 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+            ${ch.summary}
+          </p>
+        </div>
+      `).join("");
+    }
+
+    function toggleChapter(idx) {
+      const desc = document.getElementById(`ch-desc-${idx}`);
+      const icon = document.getElementById(`ch-icon-${idx}`);
+      const isHidden = desc.classList.contains("hidden");
+
+      desc.classList.toggle("hidden", !isHidden);
+      icon.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
+    }
+
+    // Interactive 3D Book Tilt Physics
+    function initBookTilt() {
+      const container = document.getElementById("bookContainer");
+      const book = document.getElementById("book3D");
+      const gloss = document.getElementById("bookGloss");
+      if (!container || !book) return;
+
+      container.addEventListener("mousemove", (e) => {
+        book.classList.remove("book-idle");
+        const rect = container.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+        const rotateY = x * 32;
+        const rotateX = -y * 26;
+        book.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg) scale(1.03)`;
+
+        if (gloss) {
+          gloss.style.background = `linear-gradient(${125 + x * 60}deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 52%)`;
+        }
+      });
+
+      container.addEventListener("mouseleave", () => {
+        book.style.transform = "";
+        book.classList.add("book-idle");
+      });
+    }
+
+    // Smooth Scroll Reveal
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderChapters();
+      initBookTilt();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
